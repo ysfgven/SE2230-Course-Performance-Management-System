@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Database backups and local SQL copies
+*_[Bb]ackup.sql
+*.sql.bak
+*.mwb.bak
+*.dump
+backups/
+*.local.sql
+06_test_app_permissions.local.sql
