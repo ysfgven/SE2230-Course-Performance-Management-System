@@ -1,0 +1,15 @@
+CREATE USER 'cpms_final_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_LOCAL_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Course TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.CourseOffering TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Instructor TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Enrollment TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Assessment TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.AssessmentScore TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, DELETE ON course_performance_final.TeachingAssignment TO 'cpms_final_app'@'localhost';
+GRANT SELECT ON course_performance_final.AuditLog TO 'cpms_final_app'@'localhost';
+GRANT SELECT ON course_performance_final.GradeScale TO 'cpms_final_app'@'localhost';
+GRANT SELECT ON course_performance_final.GradeCutoff TO 'cpms_final_app'@'localhost';
+GRANT SELECT ON course_performance_final.Department TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.`User` TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Student TO 'cpms_final_app'@'localhost';
+GRANT SELECT, INSERT ON course_performance_final.Admin TO 'cpms_final_app'@'localhost';
