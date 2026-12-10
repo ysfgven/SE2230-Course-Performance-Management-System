@@ -39,7 +39,7 @@ This expression joins enrollment, student, user, course offering, and course rel
 
 ## Query 06 – GROUP BY and HAVING
 
-**Question:** Which course offerings have more than five enrollments?
+**Question:** Which course offerings have more than ten enrollments?
 
 **Relational Algebra (Extended):**
 
@@ -59,10 +59,10 @@ Group enrollments by course offering and course code:
 R_3 = \gamma_{offering\_id,\ course\_code;\ COUNT(enrollment\_id)\rightarrow student\_count}(R_2)
 \]
 
-Select offerings with more than five students:
+Select offerings with more than ten students:
 
 \[
-\sigma_{student\_count>5}(R_3)
+\sigma_{student\_count>10}(R_3)
 \]
 
 This expression uses extended relational algebra to represent SQL aggregation and the HAVING condition.
