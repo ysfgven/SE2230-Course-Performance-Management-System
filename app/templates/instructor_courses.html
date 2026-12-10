@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h2>My Courses</h2><p>Welcome, {{ current_user.first_name }}! View your assigned course offerings.</p></div>
+<div class="panel"><h5 class="mb-4">Assigned Courses <span class="count-pill">{{ offerings|length }}</span></h5>
+{% if offerings %}<div class="table-responsive"><table class="table align-middle custom-table"><thead><tr><th>Course Code</th><th>Course Name</th><th>Academic Year</th><th>Semester</th><th>Section</th><th>Credits</th><th>Students</th><th>Action</th></tr></thead><tbody>
+{% for o in offerings %}<tr><td><strong>{{ o.course_code }}</strong></td><td>{{ o.course_name }}</td><td>{{ o.academic_year }}</td><td>{{ o.semester }}</td><td>{{ o.section_number }}</td><td>{{ o.credits }}</td><td>{{ o.student_count }}</td><td><a class="btn btn-primary btn-sm" href="{{ url_for('instructor_course_details', offering_id=o.offering_id) }}">View Details</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="text-muted">No courses have been assigned to you.</p>{% endif %}</div>
+{% endblock %}

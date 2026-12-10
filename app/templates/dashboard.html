@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Dashboard Overview</h2>
+        <p>Welcome to the Course Performance Management System.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon blue">S</div>
+            <span>Total Students</span>
+            <h2>{{ total_students }}</h2>
+            <small>Registered student records</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon purple">C</div>
+            <span>Total Courses</span>
+            <h2>{{ total_courses }}</h2>
+            <small>Available academic courses</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon green">D</div>
+            <span>Departments</span>
+            <h2>{{ total_departments }}</h2>
+            <small>Academic departments</small>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h4>Quick Actions</h4>
+    <p class="text-muted">Manage academic records from one place.</p>
+
+    <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="{{ url_for('students') }}" class="btn btn-primary">
+            View Students
+        </a>
+        <a href="{{ url_for('courses') }}" class="btn btn-outline-primary">
+            Browse Courses
+        </a>
+        <a href="{{ url_for('add_student') }}" class="btn btn-outline-secondary">
+            + Add Student
+        </a>
+    </div>
+</div>
+{% endblock %}

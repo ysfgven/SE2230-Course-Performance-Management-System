@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h2>{{ title }}</h2>
+        <p>Student information, enrolled courses and academic performance.</p>
+    </div>
+    {% if current_user.role == "Admin" %}
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">Back to Students</a>
+        <a href="{{ url_for('edit_student', student_number=student.student_number) }}" class="btn btn-primary">Edit Student</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="panel mb-4">
+    <h5 class="mb-4">Personal Information</h5>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="text-muted small mb-1">Student Number</div>
+            <strong>{{ student.student_number }}</strong>
+        </div>
+        <div class="col-md-4">
+            <div class="text-muted small mb-1">Full Name</div>
+            <strong>{{ student.first_name }} {{ student.last_name }}</strong>
+        </div>
+        <div class="col-md-4">
+            <div class="text-muted small mb-1">Admission Year</div>
+            <strong>{{ student.admission_year }}</strong>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small mb-1">Email Address</div>
+            <strong>{{ student.email }}</strong>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small mb-1">Enrolled Courses</div>
+            <strong>{{ course_results|length }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="panel mb-4">
+    <h5 class="mb-4">Enrolled Courses <span class="count-pill">{{ course_results|length }}</span></h5>
+    {% if course_results %}
+        <div class="table-responsive">
+            <table class="table align-middle custom-table">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Academic Year</th>
+                        <th>Semester</th>
+                        <th>Section</th>
+                        <th>Enrollment Status</th>
+                        <th>Weighted Score</th>
+                        <th>Letter Grade</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for result in course_results %}
+                    <tr>
+                        <td><strong>{{ result.course.course_code }}</strong></td>
+                        <td>{{ result.course.course_name }}</td>
+                        <td>{{ result.course.academic_year }}</td>
+                        <td>{{ result.course.semester }}</td>
+                        <td>{{ result.course.section_number }}</td>
+                        <td>
+                            {% if result.course.enrollment_status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif result.course.enrollment_status == 'Active' %}
+                                <span class="badge bg-primary">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ result.course.enrollment_status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.weighted_score is not none %}
+                                <strong>{{ "%.2f"|format(result.weighted_score) }}</strong>
+                                <span class="text-muted">/ 100</span>
+                            {% else %}
+                                <span class="text-muted">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.letter_grade %}
+                                <strong>{{ result.letter_grade }}</strong>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.pass_status == 'PASS' %}
+                                <span class="badge bg-success">PASS</span>
+                            {% elif result.pass_status == 'FAIL' %}
+                                <span class="badge bg-danger">FAIL</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted mb-0">This student has no course enrollments.</p>
+    {% endif %}
+</div>
+
+<div class="panel">
+    <h5 class="mb-4">Assessment Results</h5>
+    {% if course_results %}
+        {% for result in course_results %}
+            <div class="{% if not loop.last %}mb-4 pb-4 border-bottom{% endif %}">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h6 class="mb-1">{{ result.course.course_code }} — {{ result.course.course_name }}</h6>
+                        <span class="text-muted small">
+                            {{ result.course.academic_year }} {{ result.course.semester }}
+                            | Section {{ result.course.section_number }}
+                        </span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        {% if result.weighted_score is not none %}
+                            <span class="badge bg-primary">{{ "%.2f"|format(result.weighted_score) }} / 100</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pending</span>
+                        {% endif %}
+                        {% if result.letter_grade %}
+                            <span class="badge bg-dark">{{ result.letter_grade }}</span>
+                        {% endif %}
+                        {% if result.pass_status == 'PASS' %}
+                            <span class="badge bg-success">PASS</span>
+                        {% elif result.pass_status == 'FAIL' %}
+                            <span class="badge bg-danger">FAIL</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if result.assessments %}
+                    <div class="table-responsive">
+                        <table class="table align-middle custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment</th>
+                                    <th>Score</th>
+                                    <th>Maximum</th>
+                                    <th>Weight</th>
+                                    <th>Graded At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for assessment in result.assessments %}
+                                <tr>
+                                    <td>{{ assessment.assessment_name }}</td>
+                                    <td>
+                                        {% if assessment.score is not none %}
+                                            {{ assessment.score }}
+                                        {% else %}
+                                            <span class="text-muted">Not graded</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ assessment.max_score }}</td>
+                                    <td>{{ assessment.weight }}%</td>
+                                    <td>
+                                        {% if assessment.graded_at %}
+                                            {{ assessment.graded_at.strftime('%Y-%m-%d %H:%M') }}
+                                        {% else %}
+                                            <span class="text-muted">—</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No assessments are available for this course.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted mb-0">No assessment results are available.</p>
+    {% endif %}
+</div>
+{% if current_user.role == 'Admin' %}<div class="panel mt-3"><h5>Reset student password</h5><form method="post" action="{{ url_for('student_password') }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ session.csrf_token }}"><input type="hidden" name="student_number" value="{{ student.student_number }}"><input class="form-control" type="password" name="password" minlength="12" required placeholder="New password"><button class="btn btn-primary">Reset</button></form></div>{% endif %}{% endblock %}

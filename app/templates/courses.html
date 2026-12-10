@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h2>Course Management</h2>
+    <p>Explore available courses and their departments.</p>
+</div>
+
+<div class="panel">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <h5 class="mb-0">All Courses <span class="count-pill">{{ courses|length }}</span></h5>
+
+        <input type="search" id="courseSearch"
+               class="form-control search-input"
+               placeholder="Search courses...">
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle custom-table" id="coursesTable">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for course in courses %}
+                <tr>
+                    <td><strong>{{ course.course_code }}</strong></td>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.credits }}</td>
+                    <td>{{ course.department_name }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.getElementById("courseSearch").addEventListener("input", function () {
+    const query = this.value.toLowerCase().trim();
+
+    document.querySelectorAll("#coursesTable tbody tr").forEach(row => {
+        row.style.display =
+            row.textContent.toLowerCase().includes(query) ? "" : "none";
+    });
+});
+</script>
+{% endblock %}
