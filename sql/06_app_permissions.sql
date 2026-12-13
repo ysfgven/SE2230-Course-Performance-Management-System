@@ -1,4 +1,4 @@
-CREATE USER 'cpms_final_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_LOCAL_PASSWORD';
+CREATE USER IF NOT EXISTS 'cpms_final_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_LOCAL_PASSWORD';
 GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Course TO 'cpms_final_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.CourseOffering TO 'cpms_final_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON course_performance_final.Instructor TO 'cpms_final_app'@'localhost';
